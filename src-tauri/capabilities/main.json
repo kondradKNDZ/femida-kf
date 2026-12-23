@@ -1,0 +1,14 @@
+{
+  "identifier": "main",
+  "description": "Інтерфейс: лише дії через ядро",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-call",
+    "allow-drag",
+    "allow-close-ready"
+  ]
+}

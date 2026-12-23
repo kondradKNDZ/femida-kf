@@ -1,0 +1,20 @@
+{
+  "name": "ng-femida-library",
+  "description": "Бібліотека зразків «Феміди NG»: Cloudflare Workers і D1",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node --test \"test/*.test.js\"",
+    "schema": "wrangler d1 execute ng-femida-library --remote --file schema.sql",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  }
+}

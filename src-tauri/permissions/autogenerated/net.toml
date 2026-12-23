@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-net"
+description = "Enables the net command without any pre-configured scope."
+commands.allow = ["net"]
+
+[[permission]]
+identifier = "deny-net"
+description = "Denies the net command without any pre-configured scope."
+commands.deny = ["net"]

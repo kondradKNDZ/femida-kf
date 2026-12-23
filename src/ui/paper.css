@@ -1,0 +1,129 @@
+/* Бланк документа: пропорції затверджених зразків, аркуш A4 шириною 794 px */
+.sheet {
+  --doc: Tinos, "Times New Roman", serif; --sans: "IBM Plex Sans", Arial, sans-serif; --mono: "IBM Plex Mono", Consolas, monospace;
+  background: #fff; width: 100%; max-width: 794px; padding: 64px 78px 56px; position: relative;
+  box-shadow: 0 1px 2px rgba(20, 30, 50, 0.08), 0 10px 30px rgba(20, 30, 50, 0.08);
+  /* Обрізка водяного знака — через contain: paint, а не overflow: clip: інакше Safari (iPhone, Mac) тримає висоту
+     аркуша строго за пропорцією A4 і зрізає довгий текст; так аркуш росте разом із вмістом у всіх браузерах */
+  font: 14.5px/1.239 var(--doc); color: #111; overflow: visible; contain: paint;
+  /* Жоден рядок не виходить за аркуш: надто довге слово переноситься всередині */
+  overflow-wrap: anywhere;
+  /* Лист A4 (210×297): довший текст подовжує аркуш, нижній колонтитул — унизу сторінки */
+  display: flex; flex-direction: column; aspect-ratio: 210 / 297;
+}
+.sheet > .sbody { flex: 1 0 auto; display: flex; flex-direction: column; }
+.sheet.formal { padding: 70px 78px 66px; }
+.sheet.formal::before, .sheet.formal::after { content: ""; position: absolute; pointer-events: none; }
+.sheet.formal::before { inset: 45px; border: 1px solid #111; }
+.sheet.formal::after { inset: 55.5px; border: 0.6px solid #222; }
+.sheet .arms { display: block; width: 53.4px; height: 65.8px; margin: 0 auto 18.2px; }
+.sheet .org1, .sheet .org2, .sheet .org3 { text-align: center; }
+.sheet .org1 { font: 700 16px/21.3px var(--doc); }
+.sheet .org2 { font: 700 15.5px/21.3px var(--doc); }
+.sheet .org3 { font: 400 15.5px/21.3px var(--doc); }
+.sheet .rule2 { border: 0; border-top: 1.3px solid #111; border-bottom: 0.6px solid #111; height: 5.1px; margin: 9.5px 0 7.6px; }
+.sheet .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 0 6.7px; }
+.sheet .meta.m2 { margin-top: 9.4px; }
+.sheet .meta .cls { font-size: 11px; letter-spacing: 0.02em; }
+.sheet .kind { text-align: center; font: 700 20.3px/1.2 var(--doc); text-transform: uppercase; margin-top: 23.6px; }
+.sheet .kind2 { text-align: center; font: 700 14px/1.3 var(--doc); letter-spacing: 0.08em; margin-top: 2px; }
+.sheet .ttl { text-align: center; font: 700 16.7px/1.225 var(--doc); margin: 12.8px 24px 17.2px; }
+.sheet p { margin: 0 0 9.5px; text-align: justify; text-indent: 1.3em; hyphens: manual; }
+.sheet p.item { text-indent: 0; }
+.sheet p.bul { padding-left: 1.6em; text-indent: -0.9em; margin-top: 0; margin-bottom: 0.15em; }
+.sheet p.bul2 { padding-left: 3.4em; text-indent: -1.3em; }
+.sheet p.ragged, .sheet.ogp p.ragged, .sheet.ogp p.dash > span.ragged { text-align: left; }
+.sheet p.dir { text-indent: 0; text-align: center; font: 700 15.3px/18px var(--doc); margin: 14.3px 0 13.8px; }
+.sheet p.dir span { letter-spacing: 0.25em; }
+/* Підпис — після тексту, з проміжком як на зразку (на довгому документі — менше) */
+.sheet .gap { flex: 1 1 0; min-height: 48px; max-height: 114px; }
+.sheet .sign { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: start; position: relative; min-height: 130px; padding: 0 6.7px; }
+.sheet .sign .pos { max-width: 300px; }
+.sheet .sign .who2 { width: 199px; text-align: right; }
+.sheet .sign .hand { font: 400 34px/1 "Great Vibes", "Segoe Script", cursive; color: #1c2f6b; height: 56px; margin-top: 8px; display: flex; align-items: flex-end; justify-content: center; white-space: nowrap; }
+.sheet .sign .hand:not(.img) { transform: rotate(-4deg); overflow: hidden; }
+.sheet .sign .hand.img { height: 61px; margin-top: 2.5px; justify-content: flex-end; }
+.sheet .sign .hand.img img { max-height: 56px; max-width: 100%; object-fit: contain; }
+.sheet .sign .line { border-top: 0.6px solid #1a1a1a; margin-top: 6px; }
+.sheet .sign .cap { font-size: 10.5px; line-height: 1.3; text-align: center; margin-top: 3.3px; }
+.sheet .seal { position: absolute; left: 50%; top: 18px; width: 110px; height: 110px; margin-left: -55px; pointer-events: none; mix-blend-mode: multiply; }
+.sheet .foot { margin-top: 24px; padding-top: 6px; border-top: 0.6px solid #d9dce2; display: flex; justify-content: space-between; font: 9.5px/1.4 var(--sans); color: #6b7383; gap: 16px; }
+.sheet .foot > :last-child { white-space: nowrap; flex: none; }
+/* Бланк Генеральної прокуратури — пропорції зразка Постанови ОГП № 00-14 (аркуш 794 px) */
+.sheet.ogp { padding: 8px 62px 40px; font: 16.5px/1.6 var(--doc); }
+.sheet.ogp .oarms { display: block; width: 136px; height: auto; margin: 0 auto; }
+.sheet.ogp .oorg, .sheet.ogp .okind { text-align: center; font: 700 18.5px/1.2 var(--doc); color: #1d2734; }
+.sheet.ogp .oorg { margin-top: 22px; }
+.sheet.ogp .okind { margin-top: 37px; }
+.sheet.ogp .ometa { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; margin: 8px 66px 0 36px; font-size: 16px; }
+.sheet.ogp .ometa span:nth-child(2) { padding: 0 24px; }
+.sheet.ogp .ometa span:last-child { text-align: right; }
+.sheet.ogp .ometa span { white-space: nowrap; }
+/* Вужчий аркуш (сторінка документа поруч із реквізитами): рядок «дата | місто | №» без бічних відступів */
+.sheet.ogp { container-type: inline-size; }
+@container (max-width: 600px) {
+  .sheet.ogp .ometa { margin: 8px 0 0; font-size: 14.5px; }
+  .sheet.ogp .ometa span:nth-child(2) { padding: 0 12px; }
+  .sheet.ogp p.dash { margin-left: 12px; grid-template-columns: 26px 1fr; }
+  .sheet.ogp .osign { padding-left: 0; }
+}
+.sheet.ogp .ottl { text-align: center; font: 700 16.5px/1.35 var(--doc); margin: 26px 20px 0; }
+.sheet.ogp p { margin: 22px 0 0; text-indent: 2.2em; text-align: justify; }
+.sheet.ogp p + p { margin-top: 10px; }
+.sheet.ogp p.dash { display: grid; grid-template-columns: 34px 1fr; text-indent: 0; margin: 14px 0 0 32px; }
+.sheet.ogp p:not(.dash) + p.dash { margin-top: 40px; }
+.sheet.ogp p.odir { text-indent: 0; margin-top: 16px; }
+.sheet.ogp p.odir + p.dash { margin-top: 12px; }
+.sheet.ogp .oforce { text-align: center; font-weight: 700; margin-top: 46px; }
+.sheet.ogp .gap { min-height: 40px; max-height: 120px; }
+.sheet.ogp .osign { position: relative; min-height: 190px; padding-left: 36px; }
+.sheet.ogp .osign .who { line-height: 1.6; max-width: 330px; position: relative; z-index: 1; }
+.sheet.ogp .osign .mark { position: absolute; right: -46px; top: -22px; width: 380px; height: 220px; pointer-events: none; }
+/* Попередній перегляд: підпис і печатка блідо — після підписання вони стануть звичайними */
+.sheet .sign.ghost .hand, .sheet .sign.ghost .seal, .sheet.ogp .mark.ghost { opacity: 0.38; }
+.sheet.ogp .oseal { position: absolute; right: 0; top: 0; width: 162px; height: auto; mix-blend-mode: multiply; }
+.sheet.ogp .ohand { position: absolute; right: 120px; top: 92px; font: 400 34px/1 "Great Vibes", "Segoe Script", cursive; color: #22262e; transform: rotate(-8deg); white-space: nowrap; }
+.sheet.ogp img.ohand { max-height: 96px; max-width: 220px; transform: rotate(-4deg); top: 82px; }
+.sheet .wm {
+  position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%) rotate(-28deg); font: 700 82px/1 var(--sans); letter-spacing: 0.1em;
+  color: rgba(155, 42, 38, 0.13); white-space: nowrap; pointer-events: none; border: 6px solid rgba(155, 42, 38, 0.13); padding: 6px 24px; z-index: 1;
+}
+/* Аркуші A4: довгий документ — кілька сторінок з номерами (App.paginate) */
+.pages { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
+.sheet.a4 { height: calc(794px * 297 / 210); }
+.sheet.tight .gap { min-height: 12px; }
+.sheet.tight p { margin-bottom: 5px; }
+.sheet.tight .foot { margin-top: 12px; }
+.sheet.tight .arms { margin-bottom: 12px; }
+.sheet.tight .kind { margin-top: 14px; }
+.sheet.tight .ttl { margin: 8px 24px 10px; }
+.sheet.tight p.dir { margin: 9px 0; }
+.sheet.ogp.tight p { margin-top: 12px; }
+.sheet.ogp.tight p + p, .sheet.ogp.tight p.dash { margin-top: 8px; }
+.sheet.ogp.tight p:not(.dash) + p.dash { margin-top: 20px; }
+.sheet.ogp.tight .oforce { margin-top: 24px; }
+.sheet.ogp.tight .gap { min-height: 14px; }
+.sheet p.cut { text-align-last: justify; }
+.sheet p.cont { text-indent: 0; }
+.sheet.ogp p.dash.cont { display: block; margin-left: 66px; }
+.sheet.ogp p.dash.cont + p.dash, .sheet p.cont { margin-top: 0; }
+.sheet .foot .pno { white-space: nowrap; flex: none; }
+.sheet .wm.draft { color: rgba(19, 34, 59, 0.07); border-color: rgba(19, 34, 59, 0.07); }
+/* Печатка за зразком: два кола, напис угорі й унизу, у центрі — орел із печатки зразка */
+.sealc { display: block; position: relative; }
+.sealc svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sealc i { position: absolute; left: 16.83%; top: 16.83%; width: 66.35%; height: 66.35%; background: var(--seal, #102c4a);
+  -webkit-mask: url(img/seal-eagle.png) center / 100% 100% no-repeat; mask: url(img/seal-eagle.png) center / 100% 100% no-repeat; }
+.sheet .mono { font-family: var(--mono); }
+.sheet, .sheet *, .sheet::before, .sheet::after { box-sizing: border-box; }
+/* Власна печатка вписується в розмір стандартної */
+.sheet .seal.own { object-fit: contain; }
+.sheet.ogp .oseal.own { height: 162px; object-fit: contain; }
+.sheet .xstamp { position: absolute; height: auto; mix-blend-mode: multiply; user-select: none; z-index: 2; }
+.sheet .foot .mono { font-size: 0.94em; letter-spacing: -0.01em; }
+.sheet .xtext { position: absolute; z-index: 2; white-space: normal; overflow-wrap: anywhere; line-height: 1.3; }
+/* Кейс-файл: аркуш із зображенням */
+.sheet .kfhead { display: flex; justify-content: space-between; padding: 0 0 8px; border-bottom: 1.5px solid #13223b; font-size: 14px; }
+.sheet .kfcap { margin: 12px 0; font-size: 15px; overflow-wrap: anywhere; max-height: 60px; overflow: hidden; }
+.sheet .kfpic { height: 850px; display: grid; place-items: center; }
+.sheet .kfpic img { max-width: 100%; max-height: 850px; object-fit: contain; border: 1px solid #c9ced8; }

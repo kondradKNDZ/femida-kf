@@ -1,0 +1,30 @@
+name = "ng-femida-library"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+send_metrics = false
+
+# Журналів немає
+[observability]
+enabled = false
+
+[triggers]
+crons = ["*/20 * * * *"]
+
+[vars]
+DISCORD_CLIENT_ID = "1579194448020242502"
+
+# Секрети (wrangler secret put): ANTHROPIC_API_KEY, SESSION_KEY, OWNER_ID; для звітів про проблеми — TELEGRAM_BOT_TOKEN і TELEGRAM_CHAT_ID;
+# для пакета правил — RULES_TOKEN (завантаження з sign-rules.mjs) і RULES_PUBLIC_KEY (відкритий ключ із sign-rules.mjs --init: без нього пакети не приймаються)
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ng-femida-library"
+database_id = "b9a46a0e-2b60-44ac-97f5-7475be5342b5"
+
+# Запитів за хвилину з однієї адреси; сама адреса ніде не зберігається
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "4781"
+simple = { limit = 60, period = 60 }

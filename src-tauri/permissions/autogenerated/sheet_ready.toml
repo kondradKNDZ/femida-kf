@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-sheet-ready"
+description = "Enables the sheet_ready command without any pre-configured scope."
+commands.allow = ["sheet_ready"]
+
+[[permission]]
+identifier = "deny-sheet-ready"
+description = "Denies the sheet_ready command without any pre-configured scope."
+commands.deny = ["sheet_ready"]

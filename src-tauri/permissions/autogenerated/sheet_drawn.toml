@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-sheet-drawn"
+description = "Enables the sheet_drawn command without any pre-configured scope."
+commands.allow = ["sheet_drawn"]
+
+[[permission]]
+identifier = "deny-sheet-drawn"
+description = "Denies the sheet_drawn command without any pre-configured scope."
+commands.deny = ["sheet_drawn"]

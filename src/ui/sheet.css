@@ -1,0 +1,12 @@
+/* Сторінка для PNG і PDF: самі аркуші, без тіні й проміжків */
+@page { size: 794px 1123px; margin: 0; }
+html, body { margin: 0; background: #fff; width: 794px; overflow: hidden; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.pages { gap: 0; }
+.sheet { box-shadow: none; width: 794px; max-width: none; }
+@media print {
+  html, body { overflow: visible; }
+  /* Блоком, а не flex: інакше розриви сторінок між аркушами не діють */
+  .pages { display: block; }
+  .sheet { break-inside: avoid; break-after: page; }
+  .sheet:last-child { break-after: auto; }
+}

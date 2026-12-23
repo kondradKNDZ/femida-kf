@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-clip-png"
+description = "Enables the clip_png command without any pre-configured scope."
+commands.allow = ["clip_png"]
+
+[[permission]]
+identifier = "deny-clip-png"
+description = "Denies the clip_png command without any pre-configured scope."
+commands.deny = ["clip_png"]

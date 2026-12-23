@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-has-protocol"
+description = "Enables the has_protocol command without any pre-configured scope."
+commands.allow = ["has_protocol"]
+
+[[permission]]
+identifier = "deny-has-protocol"
+description = "Denies the has_protocol command without any pre-configured scope."
+commands.deny = ["has_protocol"]

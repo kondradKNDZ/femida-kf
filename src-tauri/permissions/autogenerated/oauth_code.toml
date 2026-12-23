@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-oauth-code"
+description = "Enables the oauth_code command without any pre-configured scope."
+commands.allow = ["oauth_code"]
+
+[[permission]]
+identifier = "deny-oauth-code"
+description = "Denies the oauth_code command without any pre-configured scope."
+commands.deny = ["oauth_code"]

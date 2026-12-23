@@ -1,0 +1,13 @@
+{
+  "identifier": "sheet",
+  "description": "Тимчасовий аркуш для PNG і PDF",
+  "windows": [
+    "sheet-*"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-sheet-ready",
+    "allow-sheet-drawn"
+  ]
+}
